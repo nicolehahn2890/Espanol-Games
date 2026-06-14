@@ -135,7 +135,7 @@ export function ParejasScreen() {
             {difficulty === 'dificil'
               ? 'Une cada palabra o modismo con su significado en español.'
               : difficulty === 'normal'
-                ? 'Une cada palabra española con su traducción alemana. Incluye vocabulario más avanzado.'
+                ? 'Une cada palabra española con su traducción alemana. Vocabulario más avanzado.'
                 : 'Une cada palabra española con su traducción alemana. Solo palabras del día a día.'}{' '}
             Sin tiempo, sin presión.
           </p>

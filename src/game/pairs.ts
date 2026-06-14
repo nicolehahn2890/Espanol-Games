@@ -78,11 +78,17 @@ export function buildPairsBoard(
   }
   if (pairs.length < PAIRS_PER_BOARD) {
     const withGloss = [...content.vocab.values()].filter((v) => v.glossDe);
-    // Relajado: solo palabras del día a día. Normal y difícil: todo el vocabulario
-    // (también las cultas y literarias), para que cada nivel se note de verdad.
     const everyday = withGloss.filter(isEveryday);
+    const advanced = withGloss.filter((v) => !isEveryday(v));
+    // Pools separados para que cada nivel traiga palabras distintas:
+    // relajado = cotidianas, normal = cultas/literarias, difícil = todas (definición).
+    const enough = (list: typeof withGloss) => (list.length >= PAIRS_PER_BOARD ? list : withGloss);
     const candidates =
-      difficulty === 'relajado' && everyday.length >= PAIRS_PER_BOARD ? everyday : withGloss;
+      difficulty === 'relajado'
+        ? enough(everyday)
+        : difficulty === 'normal'
+          ? enough(advanced)
+          : withGloss;
     const vocab = preferUnseen(shuffle(rng, candidates));
     for (const item of vocab) {
       if (pairs.length >= PAIRS_PER_BOARD) break;
