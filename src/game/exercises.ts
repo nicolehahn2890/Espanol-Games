@@ -9,7 +9,14 @@ import { hashString, mulberry32, shuffle, type Rng } from './rng';
  * y todas comparten el mismo ítem FSRS (itemRef) que sus retos curados.
  */
 
-function vocabDifficulty(item: VocabItem): 1 | 2 {
+/**
+ * Nivel de un ítem de vocabulario. El registro manda: las palabras cultas o
+ * literarias («Spezialwörter») suben de nivel para que el modo relajado solo
+ * use palabras del día a día.
+ */
+function vocabDifficulty(item: VocabItem): 1 | 2 | 3 {
+  if (item.register === 'literario') return 3;
+  if (item.register === 'culto') return 2;
   return item.domain === 'vocab-c2' ? 2 : 1;
 }
 

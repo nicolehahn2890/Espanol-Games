@@ -56,6 +56,11 @@ export function ParejasScreen() {
       return;
     }
     const first = cards.find((c) => c.uid === selected)!;
+    // Dos tarjetas del mismo lado nunca son pareja: cambiamos la selección sin penalizar.
+    if (first.side === card.side) {
+      setSelected(card.uid);
+      return;
+    }
     if (first.pairId === card.pairId) {
       const next = new Set(matched);
       next.add(card.pairId);
@@ -128,8 +133,8 @@ export function ParejasScreen() {
           <h3 style={{ fontSize: 20, margin: '8px 0' }}>Une las parejas</h3>
           <p className="text-dim" style={{ fontSize: 14.5 }}>
             {difficulty === 'dificil'
-              ? 'Palabra o modismo ↔ su significado en español.'
-              : 'Palabra en español ↔ su traducción al alemán.'}{' '}
+              ? 'Une cada palabra o modismo con su significado en español.'
+              : 'Une cada palabra española (columna izquierda) con su traducción alemana (columna derecha). Solo palabras del día a día.'}{' '}
             Sin tiempo, sin presión.
           </p>
           <DifficultyPicker value={difficulty} onChange={setDifficulty} />
@@ -170,31 +175,42 @@ export function ParejasScreen() {
     );
   }
 
+  const esCards = cards.filter((c) => c.side === 'es');
+  const matchCards = cards.filter((c) => c.side === 'match');
+  const renderCard = (card: PairCard) => {
+    const cls = matched.has(card.pairId)
+      ? 'matched'
+      : mismatch.includes(card.uid)
+        ? 'mismatch'
+        : selected === card.uid
+          ? 'selected'
+          : '';
+    return (
+      <button
+        key={card.uid}
+        className={`pair-card ${cls}`}
+        onClick={(e) => tapCard(card, e.target)}
+      >
+        {card.text}
+      </button>
+    );
+  };
+
   return (
     <div className="screen">
       {header}
       <p className="text-dim" style={{ fontSize: 13.5, textAlign: 'center', marginTop: 0 }}>
-        Toca dos tarjetas que signifiquen lo mismo
+        Toca una tarjeta de cada columna que signifiquen lo mismo
       </p>
       <div className="pairs-grid">
-        {cards.map((card) => {
-          const cls = matched.has(card.pairId)
-            ? 'matched'
-            : mismatch.includes(card.uid)
-              ? 'mismatch'
-              : selected === card.uid
-                ? 'selected'
-                : '';
-          return (
-            <button
-              key={card.uid}
-              className={`pair-card ${cls}`}
-              onClick={(e) => tapCard(card, e.target)}
-            >
-              {card.text}
-            </button>
-          );
-        })}
+        <div className="pairs-col">
+          <div className="pairs-col-head">{esCards[0]?.tag ?? ''}</div>
+          {esCards.map(renderCard)}
+        </div>
+        <div className="pairs-col">
+          <div className="pairs-col-head">{matchCards[0]?.tag ?? ''}</div>
+          {matchCards.map(renderCard)}
+        </div>
       </div>
     </div>
   );

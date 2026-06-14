@@ -1,4 +1,5 @@
 import type { ContentIndex } from '@/content/loader';
+import type { VocabItem } from '@/content/schema';
 import type { DifficultyChoice } from './difficulty';
 import { mulberry32, shuffle } from './rng';
 
@@ -13,6 +14,16 @@ export interface PairCard {
   /** ítem SRS asociado (para registrar aciertos/fallos) */
   itemId: string;
   side: 'es' | 'match';
+  /** etiqueta corta que indica qué es esta tarjeta (p. ej. «español», «alemán») */
+  tag: string;
+}
+
+/**
+ * Palabras del día a día: sin registro marcado, neutras o coloquiales.
+ * Las cultas y literarias se reservan para el modo difícil.
+ */
+function isEveryday(v: VocabItem): boolean {
+  return !v.register || v.register === 'neutro' || v.register === 'coloquial';
 }
 
 /** Parejas de los últimos tableros, para no repetirlas enseguida. */
@@ -49,33 +60,74 @@ export function buildPairsBoard(
   seed = Date.now(),
 ): PairCard[] {
   const rng = mulberry32(seed >>> 0);
-  const pairs: { pairId: string; es: string; match: string }[] = [];
+  const hard = difficulty === 'dificil';
+  const pairs: { pairId: string; es: string; match: string; tagEs: string; tagMatch: string }[] =
+    [];
 
-  if (difficulty === 'dificil') {
+  if (hard) {
     const idioms = preferUnseen(shuffle(rng, [...content.idioms.values()]));
     for (const idiom of idioms.slice(0, PAIRS_PER_BOARD)) {
-      pairs.push({ pairId: idiom.id, es: idiom.phrase, match: shorten(idiom.meaningEs) });
+      pairs.push({
+        pairId: idiom.id,
+        es: idiom.phrase,
+        match: shorten(idiom.meaningEs),
+        tagEs: 'español',
+        tagMatch: 'significado',
+      });
     }
   }
   if (pairs.length < PAIRS_PER_BOARD) {
-    const vocab = preferUnseen(
-      shuffle(
-        rng,
-        [...content.vocab.values()].filter((v) => v.glossDe),
-      ),
-    );
+    // Modos relajado y normal: solo palabras del día a día con traducción alemana.
+    const withGloss = [...content.vocab.values()].filter((v) => v.glossDe);
+    const everyday = withGloss.filter(isEveryday);
+    // Fuera del modo difícil preferimos las cotidianas; si no llegan, completamos.
+    const candidates = hard
+      ? withGloss
+      : everyday.length >= PAIRS_PER_BOARD
+        ? everyday
+        : withGloss;
+    const vocab = preferUnseen(shuffle(rng, candidates));
     for (const item of vocab) {
       if (pairs.length >= PAIRS_PER_BOARD) break;
-      const match = difficulty === 'dificil' ? shorten(item.definitionEs) : item.glossDe!;
-      pairs.push({ pairId: item.id, es: item.lemma, match });
+      pairs.push(
+        hard
+          ? {
+              pairId: item.id,
+              es: item.lemma,
+              match: shorten(item.definitionEs),
+              tagEs: 'español',
+              tagMatch: 'significado',
+            }
+          : {
+              pairId: item.id,
+              es: item.lemma,
+              match: item.glossDe!,
+              tagEs: 'español',
+              tagMatch: 'alemán',
+            },
+      );
     }
   }
 
   rememberBoard(pairs.map((p) => p.pairId));
 
   const cards: PairCard[] = pairs.flatMap((p, i) => [
-    { uid: `a-${i}`, pairId: p.pairId, text: p.es, itemId: p.pairId, side: 'es' as const },
-    { uid: `b-${i}`, pairId: p.pairId, text: p.match, itemId: p.pairId, side: 'match' as const },
+    {
+      uid: `a-${i}`,
+      pairId: p.pairId,
+      text: p.es,
+      itemId: p.pairId,
+      side: 'es' as const,
+      tag: p.tagEs,
+    },
+    {
+      uid: `b-${i}`,
+      pairId: p.pairId,
+      text: p.match,
+      itemId: p.pairId,
+      side: 'match' as const,
+      tag: p.tagMatch,
+    },
   ]);
   return shuffle(rng, cards);
 }
