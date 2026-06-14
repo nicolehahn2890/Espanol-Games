@@ -14,6 +14,12 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      // Kill-switch: el service worker se autodestruye, borra todas las cachés y
+      // se da de baja. Así los dispositivos con un SW antiguo «pegado» (típico en
+      // iOS) se curan solos en la siguiente visita y la app vuelve a cargarse como
+      // una web normal, siempre con la última versión. Sin esto, una copia vieja
+      // en caché apunta a un JS que ya no existe y deja la pantalla en blanco.
+      selfDestroying: true,
       includeAssets: ['icons/apple-touch-icon.png'],
       workbox: {
         globPatterns: ['**/*.{js,css,html,png,svg,woff2,json}'],
