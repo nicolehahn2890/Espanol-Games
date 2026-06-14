@@ -77,15 +77,12 @@ export function buildPairsBoard(
     }
   }
   if (pairs.length < PAIRS_PER_BOARD) {
-    // Modos relajado y normal: solo palabras del día a día con traducción alemana.
     const withGloss = [...content.vocab.values()].filter((v) => v.glossDe);
+    // Relajado: solo palabras del día a día. Normal y difícil: todo el vocabulario
+    // (también las cultas y literarias), para que cada nivel se note de verdad.
     const everyday = withGloss.filter(isEveryday);
-    // Fuera del modo difícil preferimos las cotidianas; si no llegan, completamos.
-    const candidates = hard
-      ? withGloss
-      : everyday.length >= PAIRS_PER_BOARD
-        ? everyday
-        : withGloss;
+    const candidates =
+      difficulty === 'relajado' && everyday.length >= PAIRS_PER_BOARD ? everyday : withGloss;
     const vocab = preferUnseen(shuffle(rng, candidates));
     for (const item of vocab) {
       if (pairs.length >= PAIRS_PER_BOARD) break;

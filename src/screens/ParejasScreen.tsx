@@ -134,7 +134,9 @@ export function ParejasScreen() {
           <p className="text-dim" style={{ fontSize: 14.5 }}>
             {difficulty === 'dificil'
               ? 'Une cada palabra o modismo con su significado en español.'
-              : 'Une cada palabra española (columna izquierda) con su traducción alemana (columna derecha). Solo palabras del día a día.'}{' '}
+              : difficulty === 'normal'
+                ? 'Une cada palabra española con su traducción alemana. Incluye vocabulario más avanzado.'
+                : 'Une cada palabra española con su traducción alemana. Solo palabras del día a día.'}{' '}
             Sin tiempo, sin presión.
           </p>
           <DifficultyPicker value={difficulty} onChange={setDifficulty} />
