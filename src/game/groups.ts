@@ -1,9 +1,24 @@
 import type { GroupPuzzle } from '@/content/schema';
 import type { DifficultyChoice } from './difficulty';
-import { difficultyLevels } from './difficulty';
 import { mulberry32, shuffle } from './rng';
 
 export const MAX_MISTAKES = 4;
+
+/**
+ * Nivel de rompecabezas por elección. Cada nivel trae un grupo distinto, así
+ * relajado, normal y difícil nunca muestran el mismo rompecabezas:
+ * relajado = cotidianos (1), normal = intermedios (2), difícil = expertos (3).
+ */
+export function puzzleLevels(difficulty: DifficultyChoice): number[] {
+  switch (difficulty) {
+    case 'relajado':
+      return [1];
+    case 'normal':
+      return [2];
+    case 'dificil':
+      return [3];
+  }
+}
 
 /** Siguiente rompecabezas sin resolver para la dificultad elegida. */
 export function nextPuzzle(
@@ -11,7 +26,7 @@ export function nextPuzzle(
   solvedIds: string[],
   difficulty: DifficultyChoice,
 ): GroupPuzzle | null {
-  const levels = new Set<number>(difficultyLevels(difficulty));
+  const levels = new Set<number>(puzzleLevels(difficulty));
   const solved = new Set(solvedIds);
   const pool = puzzles.filter((p) => levels.has(p.difficulty));
   const unsolved = pool.find((p) => !solved.has(p.id));

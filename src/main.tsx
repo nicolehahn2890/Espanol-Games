@@ -11,6 +11,7 @@ import './styles/components.css';
 import './styles/glossy.css';
 import './styles/joya.css';
 import { router } from './router';
+import { ErrorBoundary } from './components/ui/ErrorBoundary';
 
 // autoUpdate recarga solo cuando llega una versión nueva; además forzamos una
 // comprobación al volver a la app (importante en PWAs de iOS, que quedan
@@ -29,6 +30,8 @@ registerSW({
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <RouterProvider router={router} />
+    <ErrorBoundary>
+      <RouterProvider router={router} />
+    </ErrorBoundary>
   </React.StrictMode>,
 );

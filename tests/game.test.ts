@@ -4,7 +4,14 @@ import { mulberry32, hashString } from '@/game/rng';
 import { dailySeed, isYesterday, todayKey } from '@/game/daily';
 import { difficultyLevels } from '@/game/difficulty';
 import { quizStars, quizXp } from '@/game/quiz';
-import { groupsXp, isOneAway, matchGroup, nextPuzzle, shuffledWords } from '@/game/groups';
+import {
+  groupsXp,
+  isOneAway,
+  matchGroup,
+  nextPuzzle,
+  puzzleLevels,
+  shuffledWords,
+} from '@/game/groups';
 import type { GroupPuzzle } from '@/content/schema';
 
 describe('xp', () => {
@@ -106,6 +113,12 @@ describe('grupos', () => {
     expect(a).toHaveLength(16);
     expect(new Set(a).size).toBe(16);
     expect(shuffledWords(PUZZLE)).toEqual(a);
+  });
+
+  it('cada nivel usa un grupo de dificultad distinto (sin solapamiento)', () => {
+    expect(puzzleLevels('relajado')).toEqual([1]);
+    expect(puzzleLevels('normal')).toEqual([2]);
+    expect(puzzleLevels('dificil')).toEqual([3]);
   });
 
   it('elige el siguiente sin resolver según dificultad', () => {
