@@ -9,11 +9,13 @@ Minijuegos alegres y sin prisa para **español avanzado (C1/C2)** — una PWA pe
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 🟩 **La Palabra** | Adivina la palabra de 5 letras en 6 intentos (estilo Wordle). Una palabra del día (nivel accesible, nunca rarezas) que alimenta tu racha 🔥 + práctica libre ilimitada. Funciona con el teclado físico en el ordenador. Al resolver: baile de letras, definición y traducción. |
 | ❓ **Quiz**       | Rondas de 10 preguntas de elección múltiple por tema (vocabulario, gramática, falsos amigos, modismos). Tras cada respuesta, una explicación grande; estrellas y confeti al final.                                                                                             |
-| 🃏 **Parejas**    | Une cada palabra española con su traducción alemana (o, en difícil, con su significado en español).                                                                                                                                                                            |
-| 🧩 **Grupos**     | 16 palabras, 4 categorías ocultas (estilo Connections) — con trampas deliberadas y explicación didáctica al resolver.                                                                                                                                                          |
+| 🃏 **Parejas**    | Une las parejas en dos columnas con rótulo (español ↔ alemán). Cada nivel usa una lista distinta: relajado = palabras del día a día, normal = vocabulario más avanzado, difícil = palabra o modismo ↔ su significado en español.                                               |
+| 🧩 **Grupos**     | 16 palabras, 4 categorías ocultas (estilo Connections) — con trampas y explicación didáctica al resolver. Un nivel por dificultad, sin solaparse: relajado = cotidiano (1), normal = intermedio (2), difícil = experto (3).                                                    |
 
 **Sin temporizadores.** Nada mete prisa. La dificultad se elige en cada juego:
-😌 Relajado · 🙂 Normal · 🔥 Difícil — y la elección se recuerda.
+😌 Relajado · 🙂 Normal · 🔥 Difícil — y la elección se recuerda. Cada nivel trae
+contenido distinto: el relajado se queda en lo cotidiano y no repite el material de
+los otros niveles, para que la diferencia entre niveles se note de verdad.
 
 Los aciertos y fallos del Quiz y de Parejas alimentan el planificador de repetición espaciada
 **FSRS** (`ts-fsrs`): la app prioriza en silencio lo que estás a punto de olvidar. La pantalla de
@@ -28,7 +30,8 @@ Estadísticas muestra tu memoria por tema.
   (definición→palabra, español↔alemán, hueco en frase de ejemplo, modismo→significado), lo que
   da ~850 formas de pregunta en el quiz
 - **300 palabras** de 5 letras con definición y glosa alemana para La Palabra
-- **45 rompecabezas** de Grupos con explicaciones
+- **53 rompecabezas** de Grupos con explicaciones (8 nuevos de vocabulario
+  cotidiano A1–A2 —frutas, colores, ropa, casa, familia…— para el nivel relajado)
 
 El quiz agrupa todas las variantes por palabra: un mismo ítem nunca sale dos veces en una ronda
 y cada vez puede aparecer con una forma de ejercicio distinta. Lo respondido en la última media
@@ -56,7 +59,8 @@ src/
                        sacudidas y puntos flotantes (Web Animations API)
   stores/              Zustand (meta/progreso, ajustes)
   components/ui/       Bar, DifficultyPicker, ExplanationCard, Icon (SVG
-                       propios), AchievementToast
+                       propios), AchievementToast, ErrorBoundary (evita la
+                       pantalla en blanco si una pantalla falla al renderizar)
   screens/             una pantalla por ruta
 tests/                 vitest (lógica de juego)
 ```
@@ -112,11 +116,14 @@ Cada push a `main` ejecuta lint + tests + validación + build y despliega a GitH
 App: `https://nicolehahn2890.github.io/Espanol-Games/` — en el iPhone: Safari → Compartir →
 **Añadir a pantalla de inicio**.
 
-**Actualizaciones**: el service worker usa **NetworkFirst** para la navegación, así que estando
-en línea siempre se carga la última versión (el caché es solo respaldo offline). Además la app
-comprueba actualizaciones al volver a abrirla y hay un botón «Actualizar la app» en **Ajustes**.
-La primera vez tras cambiar este mecanismo puede hacer falta limpiar los datos del sitio una vez
-(o reinstalar el icono en iOS) para soltar el service worker antiguo.
+**Actualizaciones**: un service worker antiguo «pegado» (sobre todo en iOS) puede seguir
+sirviendo una copia en caché que apunta a un JS que ya no existe y dejar la **pantalla en
+blanco** tras cada despliegue. Para evitarlo, el PWA usa ahora un service worker
+**autodestructivo** (`selfDestroying: true` en `vite.config.ts`): en la siguiente visita borra
+todas las cachés, se da de baja y la app pasa a cargarse como una web normal, siempre con la
+última versión publicada. Sigue habiendo un botón «Actualizar la app» en **Ajustes** que limpia
+cachés y recarga. Contrapartida: sin service worker activo no hay modo offline; cuando el
+despliegue esté estable se puede reactivar el precaché quitando `selfDestroying`.
 
 ## Copias de seguridad
 
