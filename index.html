@@ -17,6 +17,94 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // Diagnóstico: si algo lanza un error antes o durante el arranque, en vez
+      // de quedarnos en blanco mostramos el texto del error en pantalla. Así se
+      // puede ver y fotografiar el fallo en el móvil (donde no hay consola).
+      (function () {
+        var shown = false;
+        function show(title, detail) {
+          if (shown) return;
+          shown = true;
+          var root = document.getElementById('root');
+          if (!root) return;
+          root.innerHTML =
+            '<div style="min-height:100dvh;display:flex;flex-direction:column;' +
+            'align-items:center;justify-content:center;gap:12px;padding:24px;' +
+            'text-align:center;color:#fff;background:#1d0a3e;font-family:sans-serif">' +
+            '<div style="font-size:20px;font-weight:800">' +
+            title +
+            '</div><pre style="max-width:340px;white-space:pre-wrap;word-break:break-word;' +
+            'font-size:12px;opacity:.85;text-align:left">' +
+            String(detail).replace(/[<>&]/g, function (c) {
+              return { '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c];
+            }) +
+            '</pre></div>';
+        }
+        window.addEventListener('error', function (e) {
+          var d = e.error && e.error.stack ? e.error.stack : e.message;
+          show('Error al cargar', d + (e.filename ? '\n' + e.filename + ':' + e.lineno : ''));
+        });
+        window.addEventListener('unhandledrejection', function (e) {
+          var r = e.reason;
+          show('Error al cargar', (r && (r.stack || r.message)) || r);
+        });
+      })();
+
+      // Red de seguridad anti-pantalla-blanca. Si pasados unos segundos la app
+      // no ha pintado nada (caso típico en iOS: un service worker viejo sirve un
+      // HTML en caché que apunta a un JS ya inexistente), borramos todas las
+      // cachés + service workers y recargamos UNA sola vez por sesión. Vive en
+      // el HTML, así que funciona aunque el bundle de la app ni siquiera arranque.
+      (function () {
+        var KEY = 'sw-selfheal';
+        window.addEventListener('load', function () {
+          setTimeout(function () {
+            var root = document.getElementById('root');
+            if (root && root.childElementCount > 0) {
+              // La app arrancó: limpiamos la marca para permitir un futuro rescate.
+              try {
+                sessionStorage.removeItem(KEY);
+              } catch (e) {}
+              return;
+            }
+            // Sigue en blanco. Auto-rescate solo una vez por sesión (sin bucles).
+            try {
+              if (sessionStorage.getItem(KEY) === '1') return;
+              sessionStorage.setItem(KEY, '1');
+            } catch (e) {}
+            var jobs = [];
+            if (window.caches) {
+              jobs.push(
+                caches.keys().then(function (ks) {
+                  return Promise.all(
+                    ks.map(function (k) {
+                      return caches.delete(k);
+                    }),
+                  );
+                }),
+              );
+            }
+            if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+              jobs.push(
+                navigator.serviceWorker.getRegistrations().then(function (rs) {
+                  return Promise.all(
+                    rs.map(function (r) {
+                      return r.unregister();
+                    }),
+                  );
+                }),
+              );
+            }
+            Promise.all(jobs)
+              .catch(function () {})
+              .then(function () {
+                location.reload();
+              });
+          }, 8000);
+        });
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
