@@ -236,7 +236,7 @@
     });
     // Resto de chips con .diff-emoji (p. ej. los TEMAS del Quiz): cada bola de
     // un color distinto del arcoíris, para que no se repitan.
-    var TOPIC_COLORS = ['green', 'blue', 'red', 'purple', 'orange', 'yellow', 'pink'];
+    var TOPIC_COLORS = ['purple', 'orange', 'pink', 'blue', 'yellow', 'green', 'red'];
     var ti = 0;
     qa('.difficulty-btn .diff-emoji').forEach(function (em) {
       if (em.dataset.gum) return;
