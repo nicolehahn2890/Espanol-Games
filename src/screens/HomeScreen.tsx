@@ -53,7 +53,7 @@ export function HomeScreen() {
   return (
     <motion.div className="screen" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
       <h1 className="home-title">
-        <span className="brand">Juegos de Español</span>
+        <span className="brand es-brand-text">Juegos de Español</span>
       </h1>
       <p className="home-subtitle">Cuatro juegos, cero prisa, mucho español.</p>
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useMetaStore } from '@/stores/useMetaStore';
@@ -11,6 +11,7 @@ import { LogoBubble } from '@/components/ui/Icon';
 export function App() {
   const metaReady = useMetaStore((s) => s.ready);
   const [entered, setEntered] = useState(false);
+  const gummyReady = useRef(false);
 
   useEffect(() => {
     void useMetaStore.getState().init();
@@ -19,6 +20,14 @@ export function App() {
       /* la pantalla que lo necesite reintentará */
     });
   }, []);
+
+  // Tema Gummy: pinta el fondo de gominolas una vez que #fx-root (.app-scroll)
+  // existe en el DOM, es decir, tras salir del splash.
+  useEffect(() => {
+    if (!entered || gummyReady.current) return;
+    gummyReady.current = true;
+    window.GummyDecor?.init({ scrollSelector: '.app-scroll' });
+  }, [entered]);
 
   if (!entered) {
     return (
@@ -46,7 +55,7 @@ export function App() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15 }}
         >
-          <span className="brand">Juegos de Español</span>
+          <span className="brand es-brand-text">Juegos de Español</span>
         </motion.h1>
         <span className="splash-hint">{metaReady ? '¡Toca para jugar!' : 'Cargando…'}</span>
       </div>
@@ -55,7 +64,7 @@ export function App() {
 
   return (
     <>
-      <div id="fx-root">
+      <div id="fx-root" className="app-scroll">
         <Outlet />
       </div>
       <canvas id="particle-canvas" />

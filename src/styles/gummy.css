@@ -1,0 +1,410 @@
+/* ============================================================
+   TEMA «GUMMY» — Juegos de Español (look ASMR / Gimme Gummy)
+   Gominola translúcida: rellenos de gelatina con brillo, arcoíris
+   con purpurina, formas wabbly (blob) y micro-animaciones de jiggle.
+   Scoped a .theme-gummy — no toca el sistema base.
+   Inspiración: tendencia «#GimmeGummy» (fundas de móvil de jelly).
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap');
+
+.theme-gummy {
+  /* Tipografía display más redonda (Baloo 2) — más «globo/gominola».
+     También la UI usa Baloo 2 para un look totalmente redondeado. */
+  --font-display: 'Baloo 2', 'Fredoka', system-ui, sans-serif;
+  --font-ui: 'Baloo 2', system-ui, sans-serif;
+
+  /* Caramelos en versión gominola (un punto más cálidos/neón) */
+  --green: #6fe05a;  --green-dark: #46b832;  --green-soft: #d9ffcf;
+  --blue: #5ec8ff;   --blue-dark: #2aa6ef;   --blue-soft: #d6f3ff;
+  --purple: #b07bff; --purple-dark: #8a4ff0; --purple-soft: #efe2ff;
+  --orange: #ff9a3d; --orange-dark: #f57a12; --orange-soft: #ffe6cc;
+  --red: #ff6f8f;    --red-dark: #ec3f6c;    --red-soft: #ffdce4;
+  --yellow: #ffd84d; --yellow-dark: #f2bd16; --yellow-soft: #fff3c4;
+  --pink: #ff86d0;
+
+  /* Texto: ciruela cálida, no morado frío (combina con el rosa) */
+  --text: #6a2150;
+  --text-dim: #a14b7e;
+  --text-faint: #c98bab;
+
+  --bg: #ffd9e8;
+  --card: rgba(255, 255, 255, 0.5);
+  --border: rgba(255, 255, 255, 0.7);
+  --border-strong: rgba(255, 150, 190, 0.5);
+
+  --radius-m: 26px;
+  --radius-l: 34px;
+
+  --rainbow: linear-gradient(100deg,
+    #ff9a3d 0%, #ff6f8f 20%, #ff5ec0 38%,
+    #b07bff 56%, #5ec8ff 72%, #6fe05a 86%, #ffd84d 100%);
+}
+
+/* Baloo 2 en TODOS los textos del tema (también texto heredado / hints) */
+.theme-gummy,
+.theme-gummy * { font-family: var(--font-ui) !important; }
+
+/* ---- Mesa de fotos rosa con focos suaves (como el Pinterest) ---- */
+.theme-gummy .app-scroll {
+  background:
+    radial-gradient(40% 26% at 12% 8%, rgba(255, 255, 255, 0.55), transparent 70%),
+    radial-gradient(36% 24% at 90% 14%, rgba(255, 214, 243, 0.7), transparent 70%),
+    radial-gradient(50% 32% at 50% 100%, rgba(255, 174, 213, 0.6), transparent 72%),
+    linear-gradient(170deg, #ffd0e6 0%, #ffc0dd 50%, #ffb3d6 100%);
+  position: relative;
+}
+/* ---- Purpurina/glitter sobre toda la pantalla (textura ASMR) ---- */
+.theme-gummy .app-scroll::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(255,255,255,0.95) 0 1.1px, transparent 1.6px),
+    radial-gradient(circle at 78% 9%, rgba(255,255,255,0.85) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 33% 62%, rgba(255,240,170,0.9) 0 1.2px, transparent 1.7px),
+    radial-gradient(circle at 88% 44%, rgba(255,200,240,0.9) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 56% 30%, rgba(255,255,255,0.8) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 22% 84%, rgba(200,240,255,0.9) 0 1.1px, transparent 1.6px),
+    radial-gradient(circle at 67% 76%, rgba(255,255,255,0.85) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 45% 95%, rgba(255,230,150,0.85) 0 1.1px, transparent 1.6px);
+  background-size: 140px 140px, 170px 170px, 150px 150px, 190px 190px, 130px 130px, 160px 160px, 180px 180px, 150px 150px;
+  pointer-events: none; z-index: 0;
+  animation: gummy-glitter 3.2s steps(2) infinite;
+}
+@keyframes gummy-glitter { 0%,100% { opacity: 0.7; } 50% { opacity: 1; } }
+.theme-gummy.phone::before { display: none; }
+.theme-gummy.phone { border-color: #ff8fbe; background: #ffd0e6; }
+
+/* ============================================================
+   Brillo de gominola reutilizable: un reflejo grande y blando
+   arriba a la izquierda, como un caramelo de gelatina real.
+   ============================================================ */
+.theme-gummy .btn,
+.theme-gummy .game-tile,
+.theme-gummy .option-btn,
+.theme-gummy .pair-card,
+.theme-gummy .group-word,
+.theme-gummy .difficulty-btn,
+.theme-gummy .wordle-cell,
+.theme-gummy .es-panel,
+.theme-gummy .home-stats,
+.theme-gummy .challenge-card,
+.theme-gummy .hero-card,
+.theme-gummy .metric-card,
+.theme-gummy .topic-row,
+.theme-gummy .setting-row,
+.theme-gummy .result-cell,
+.theme-gummy .streak-pill {
+  position: relative;
+  isolation: isolate;
+}
+/* reflejo superior (gloss) */
+.theme-gummy .btn::after,
+.theme-gummy .game-tile::after,
+.theme-gummy .option-btn::after,
+.theme-gummy .pair-card::after,
+.theme-gummy .difficulty-btn::after {
+  content: '';
+  position: absolute;
+  left: 9%; right: 24%; top: 8%; height: 34%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0));
+  filter: blur(1px);
+  pointer-events: none; z-index: 3;
+}
+
+/* ---- Paneles SIN «balde blanco» ni borde: 100% transparentes, para que
+       las gominolas del fondo no se vean «cortadas» por el rectángulo ---- */
+.theme-gummy .es-panel,
+.theme-gummy .home-stats,
+.theme-gummy .challenge-card,
+.theme-gummy .hero-card,
+.theme-gummy .metric-card,
+.theme-gummy .topic-row,
+.theme-gummy .setting-row,
+.theme-gummy .achievement-card,
+.theme-gummy .result-cell {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* ============================================================
+   Título de marca: LOGO de gominola (PNG provisto por el usuario)
+   Ocultamos el texto y mostramos el logotipo arcoíris real.
+   ============================================================ */
+.theme-gummy .home-title { line-height: 0; margin: 2px 0 2px; }
+.theme-gummy .es-brand-text {
+  display: block;
+  width: 100%;
+  max-width: 384px;
+  height: 156px;
+  margin: 0 auto;
+  text-indent: -9999px;
+  overflow: hidden;
+  background: url('/Espanol-Games/logo-gummy-wordmark.png') center/contain no-repeat;
+  -webkit-text-stroke: 0;
+  filter: drop-shadow(0 6px 10px rgba(220, 90, 150, 0.35));
+  animation: gummy-bob 4.5s ease-in-out infinite;
+}
+.theme-gummy .home-subtitle { display: none !important; }
+
+/* «Nivel 7 · Estrella del Quiz»: legible sobre las gominolas (placa blanca, algo más grande) */
+.theme-gummy .home-stats {
+  background: rgba(255, 255, 255, 0.86) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 6px 16px rgba(200, 90, 150, 0.22), inset 0 2px 0 rgba(255, 255, 255, 0.95) !important;
+  -webkit-backdrop-filter: blur(3px) !important;
+  backdrop-filter: blur(3px) !important;
+  padding: 13px 16px;
+  font-size: 16px;
+}
+/* Navegación inferior: sin placa, sólo texto con halo blanco (legible sobre gominolas) */
+.theme-gummy .home-footer {
+  margin-top: 8px;
+}
+.theme-gummy .home-footer a {
+  font-weight: 800;
+  text-shadow: 0 0 7px rgba(255,255,255,0.98), 0 1px 2px rgba(255,255,255,1), 0 0 2px rgba(255,255,255,1);
+}
+
+/* ============================================================
+   Botones de gominola: translúcidos, jelly, con wobble al reposo
+   ============================================================ */
+.theme-gummy .btn {
+  border-radius: 26px;
+  border: 2px solid rgba(255,255,255,0.8);
+  color: var(--text);
+  text-shadow: none;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+/* sólo los botones de color llevan texto blanco */
+.theme-gummy .btn-green,
+.theme-gummy .btn-blue,
+.theme-gummy .btn-purple,
+.theme-gummy .btn-orange,
+.theme-gummy .btn-red { color: #fff; text-shadow: 0 1px 2px rgba(150,40,90,0.35); }
+/* en la demo los botones no se ven «apagados» (deshabilitado = legible) */
+.theme-gummy .btn:disabled { opacity: 1; }
+.theme-gummy .btn-green  { background: linear-gradient(165deg, rgba(180,255,150,0.92), rgba(70,184,50,0.85)); box-shadow: 0 6px 0 rgba(58,150,40,0.6), inset 0 3px 8px rgba(255,255,255,0.85), inset 0 -8px 16px rgba(40,120,20,0.4), 0 12px 26px rgba(111,224,90,0.5); }
+.theme-gummy .btn-blue   { background: linear-gradient(165deg, rgba(180,238,255,0.92), rgba(42,166,239,0.85)); box-shadow: 0 6px 0 rgba(30,130,200,0.6), inset 0 3px 8px rgba(255,255,255,0.85), inset 0 -8px 16px rgba(20,100,160,0.4), 0 12px 26px rgba(94,200,255,0.5); }
+.theme-gummy .btn-purple { background: linear-gradient(165deg, rgba(224,196,255,0.92), rgba(138,79,240,0.85)); box-shadow: 0 6px 0 rgba(108,50,205,0.6), inset 0 3px 8px rgba(255,255,255,0.85), inset 0 -8px 16px rgba(90,40,170,0.4), 0 12px 26px rgba(176,123,255,0.55); }
+.theme-gummy .btn-orange { background: linear-gradient(165deg, rgba(255,220,160,0.92), rgba(245,122,18,0.85)); box-shadow: 0 6px 0 rgba(200,95,10,0.6), inset 0 3px 8px rgba(255,255,255,0.85), inset 0 -8px 16px rgba(170,80,5,0.4), 0 12px 26px rgba(255,154,61,0.5); }
+.theme-gummy .btn-red    { background: linear-gradient(165deg, rgba(255,190,205,0.92), rgba(236,63,108,0.85)); box-shadow: 0 6px 0 rgba(200,40,80,0.6), inset 0 3px 8px rgba(255,255,255,0.85), inset 0 -8px 16px rgba(170,30,65,0.4), 0 12px 26px rgba(255,111,143,0.5); }
+.theme-gummy .btn-yellow { background: linear-gradient(165deg, rgba(255,244,180,0.94), rgba(242,189,22,0.88)); color:#7a5500; text-shadow:none; box-shadow: 0 6px 0 rgba(200,150,10,0.6), inset 0 3px 8px rgba(255,255,255,0.9), inset 0 -8px 16px rgba(180,130,5,0.32), 0 12px 26px rgba(255,216,77,0.5); }
+.theme-gummy .btn-ghost { background: transparent; border: none; box-shadow: none; color: #b85088; text-shadow: none; }
+
+/* ============================================================
+   Fichas de juego: GOMINOLAS arcoíris translúcidas con jiggle
+   ============================================================ */
+.theme-gummy .game-tile {
+  border-radius: 36px 30px 38px 30px;
+  border: 2px solid rgba(255,255,255,0.8);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  animation: gummy-jiggle 5.5s ease-in-out infinite;
+}
+.theme-gummy .game-tile:nth-child(2n) { animation-duration: 6.4s; animation-delay: -1.2s; }
+.theme-gummy .game-tile:nth-child(3n) { animation-duration: 5.9s; animation-delay: -2.4s; }
+.theme-gummy .tile-green  { background: linear-gradient(160deg, rgba(200,255,170,0.85), rgba(111,224,90,0.78) 55%, rgba(70,184,50,0.8)); }
+.theme-gummy .tile-blue   { background: linear-gradient(160deg, rgba(190,240,255,0.85), rgba(94,200,255,0.78) 55%, rgba(42,166,239,0.8)); }
+.theme-gummy .tile-orange { background: linear-gradient(160deg, rgba(255,225,170,0.85), rgba(255,154,61,0.8) 55%, rgba(245,122,18,0.82)); }
+.theme-gummy .tile-purple { background: linear-gradient(160deg, rgba(228,200,255,0.85), rgba(176,123,255,0.8) 55%, rgba(138,79,240,0.82)); }
+.theme-gummy .game-tile {
+  box-shadow:
+    inset 0 4px 10px rgba(255,255,255,0.9),
+    inset 0 -12px 24px rgba(150,60,110,0.28),
+    0 14px 30px rgba(220,90,150,0.32),
+    0 0 26px var(--tile-glow, rgba(255,160,210,0.4)) !important;
+}
+.theme-gummy .tile-green  { --tile-glow: rgba(111,224,90,0.45); }
+.theme-gummy .tile-blue   { --tile-glow: rgba(94,200,255,0.5); }
+.theme-gummy .tile-orange { --tile-glow: rgba(255,154,61,0.45); }
+.theme-gummy .tile-purple { --tile-glow: rgba(176,123,255,0.5); }
+.theme-gummy .game-tile .tile-icon {
+  background: rgba(255,255,255,0.4);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.8), inset 0 -3px 8px rgba(150,60,110,0.25);
+}
+.theme-gummy .game-tile .tile-name,
+.theme-gummy .game-tile .tile-desc { color: #fff; text-shadow: 0 1px 3px rgba(140,40,90,0.4); }
+.theme-gummy .game-tile .tile-badge { background: rgba(255,255,255,0.4); color:#fff; }
+
+.theme-gummy .streak-pill {
+  background: linear-gradient(180deg, rgba(255,200,150,0.95), rgba(255,140,90,0.92));
+  box-shadow: 0 3px 0 rgba(220,100,40,0.6), inset 0 2px 0 rgba(255,255,255,0.7), 0 0 18px rgba(255,160,100,0.6);
+  animation: gummy-jiggle 4.8s ease-in-out infinite;
+}
+
+/* ---- Opciones, parejas, grupos, dificultad, celdas: jelly translúcido ---- */
+.theme-gummy .option-btn,
+.theme-gummy .pair-card,
+.theme-gummy .group-word,
+.theme-gummy .difficulty-btn,
+.theme-gummy .wordle-cell,
+.theme-gummy .kb-key {
+  background: linear-gradient(160deg, rgba(255,255,255,0.62), rgba(255,224,240,0.5));
+  border: 2px solid rgba(255,255,255,0.8);
+  color: #6a2150;
+  box-shadow: 0 4px 0 rgba(255,150,190,0.45), inset 0 3px 7px rgba(255,255,255,0.85), inset 0 -6px 12px rgba(255,150,190,0.25);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+.theme-gummy .pair-card { border-radius: 24px 20px 26px 20px; }
+.theme-gummy .kb-key { box-shadow: 0 3px 0 rgba(255,150,190,0.4), inset 0 2px 5px rgba(255,255,255,0.8); }
+.theme-gummy .wordle-cell.exact { background: linear-gradient(160deg, rgba(180,255,150,0.95), rgba(70,184,50,0.9)); border-color: rgba(255,255,255,0.8); color:#fff; text-shadow:0 1px 2px rgba(40,120,20,.5); }
+.theme-gummy .wordle-cell.present { background: linear-gradient(160deg, rgba(255,244,180,0.95), rgba(242,189,22,0.9)); border-color: rgba(255,255,255,0.8); color:#7a5500; }
+.theme-gummy .wordle-cell.absent { background: rgba(200,150,180,0.4); border-color: rgba(255,255,255,0.5); color:#a96f92; box-shadow:none; }
+.theme-gummy .option-btn.correct { background: linear-gradient(160deg, rgba(180,255,150,0.9), rgba(70,184,50,0.82)) !important; border-color: rgba(255,255,255,0.85) !important; color:#fff !important; }
+.theme-gummy .option-btn.wrong { background: linear-gradient(160deg, rgba(255,190,205,0.9), rgba(236,63,108,0.82)) !important; border-color: rgba(255,255,255,0.85) !important; color:#fff !important; }
+.theme-gummy .pair-card.matched { background: linear-gradient(160deg, rgba(180,255,150,0.85), rgba(70,184,50,0.75)); color:#fff; }
+.theme-gummy .pair-card.selected,
+.theme-gummy .difficulty-btn.selected { background: linear-gradient(160deg, rgba(190,240,255,0.85), rgba(94,200,255,0.78)); border-color:#fff; color:#fff; text-shadow:0 1px 2px rgba(20,100,160,.4); }
+.theme-gummy .group-word.selected { background: linear-gradient(160deg, rgba(228,200,255,0.9), rgba(138,79,240,0.85)); border-color:#fff; color:#fff; }
+.theme-gummy .challenge-gap { color:#2aa6ef; border-color:#5ec8ff; }
+
+/* ---- Grupos resueltos: gomas de colores ---- */
+.theme-gummy .solved-group { border: 2px solid rgba(255,255,255,0.7); }
+.theme-gummy .sg-0 { background: linear-gradient(160deg, rgba(255,244,180,0.95), rgba(242,189,22,0.9)); color:#7a5500; }
+.theme-gummy .sg-1 { background: linear-gradient(160deg, rgba(180,255,150,0.95), rgba(70,184,50,0.9)); }
+.theme-gummy .sg-2 { background: linear-gradient(160deg, rgba(190,240,255,0.95), rgba(42,166,239,0.9)); }
+.theme-gummy .sg-3 { background: linear-gradient(160deg, rgba(228,200,255,0.95), rgba(138,79,240,0.9)); }
+
+/* ---- Explicación: gelatina con tinte de estado ---- */
+.theme-gummy .explanation-card { background: linear-gradient(160deg, rgba(200,255,170,0.62), rgba(111,224,90,0.4)) !important; border:2px solid rgba(255,255,255,0.8) !important; color:#3c6a1e; }
+.theme-gummy .explanation-card.wrong { background: linear-gradient(160deg, rgba(255,200,212,0.62), rgba(255,111,143,0.42)) !important; border-color: rgba(255,255,255,0.8) !important; color:#8a2748; }
+.theme-gummy .explanation-card .exp-answer { color:#5a1840; }
+
+/* ---- Resultados / métricas / barras ---- */
+.theme-gummy .victory-title { color:#46b832; filter: drop-shadow(0 2px 6px rgba(70,184,50,0.4)); }
+.theme-gummy .result-value { color:#f57a12; }
+.theme-gummy .result-label, .theme-gummy .metric-label, .theme-gummy .topic-pct { color:#a14b7e; }
+.theme-gummy .quiz-progress .dot { background: rgba(255,150,190,0.4); }
+.theme-gummy .bar { background: rgba(255,150,190,0.32); box-shadow: inset 0 2px 5px rgba(200,90,150,0.3); }
+.theme-gummy .bar-fill { box-shadow: inset 0 2px 0 rgba(255,255,255,0.7); }
+.theme-gummy .bar-fill.gold { background: linear-gradient(90deg, #ffe57a, #ffb43d); }
+.theme-gummy .bar-fill.teal { background: linear-gradient(90deg, #a6f562, #6fe05a); }
+.theme-gummy .section-title { color:#6a2150; }
+.theme-gummy .back-btn { color:#b85088; }
+.theme-gummy .screen-header h2 { color:#6a2150; }
+.theme-gummy .toast { background: linear-gradient(160deg, rgba(255,255,255,0.85), rgba(255,235,246,0.78)) !important; border-color: var(--yellow); }
+
+/* ---- Press: la gominola se aplasta (squish) ---- */
+.theme-gummy .btn:active,
+.theme-gummy .game-tile:active,
+.theme-gummy .option-btn:active,
+.theme-gummy .pair-card:active,
+.theme-gummy .difficulty-btn:active {
+  transform: translateY(4px) scale(0.97, 0.94);
+  animation: none;
+}
+@media (hover: hover) {
+  .theme-gummy .game-tile:hover { animation-play-state: paused; transform: translateY(-3px) scale(1.02); }
+  .theme-gummy .btn:hover { transform: translateY(-2px) scale(1.02); }
+}
+
+/* ============================================================
+   Animaciones
+   ============================================================ */
+@keyframes gummy-shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 220% 50%; }
+}
+@keyframes gummy-bob {
+  0%, 100% { transform: translateY(0) rotate(-0.4deg); }
+  50% { transform: translateY(-5px) rotate(0.4deg); }
+}
+@keyframes gummy-jiggle {
+  0%, 100% { transform: rotate(-0.6deg) scale(1, 1); }
+  25% { transform: rotate(0.5deg) scale(1.012, 0.988); }
+  50% { transform: rotate(-0.3deg) scale(0.99, 1.01); }
+  75% { transform: rotate(0.4deg) scale(1.008, 0.992); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-gummy .game-tile,
+  .theme-gummy .streak-pill,
+  .theme-gummy .es-brand-text { animation: none !important; }
+}
+
+/* ============================================================
+   Contenido por encima de la purpurina del fondo
+   ============================================================ */
+.theme-gummy .screen { position: relative; z-index: 1; }
+
+/* ---- Home: rejilla 2×2 de gominolas (deja ver el fondo) ---- */
+.theme-gummy .tile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.theme-gummy .tile-grid .game-tile {
+  flex-direction: column;
+  text-align: center;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 10px 12px;
+  border-radius: 30px;
+}
+.theme-gummy .tile-grid .tile-desc { display: none; }
+.theme-gummy .tile-grid .tile-icon { width: 48px; height: 48px; }
+/* sin cápsula blanca detrás del icono: la gominola va suelta sobre la ficha */
+.theme-gummy .game-tile .tile-icon { background: none !important; box-shadow: none !important; filter: drop-shadow(0 4px 5px rgba(120,40,90,0.35)); }
+.theme-gummy .tile-grid .tile-name { font-size: 15.5px; line-height: 1.1; white-space: nowrap; }
+.theme-gummy .tile-grid .tile-badge { display: none; }
+.theme-gummy .tile-grid .game-tile { min-height: 118px; justify-content: center; }
+.theme-gummy .home-subtitle { margin-bottom: 16px; }
+
+/* ---- Estadísticas: que las etiquetas no se corten ---- */
+.theme-gummy .metric-card { padding: 12px 4px; }
+.theme-gummy .metric-value { font-size: 21px; }
+.theme-gummy .metric-label { font-size: 9.5px; letter-spacing: 0.01em; }
+.theme-gummy .metric-row { gap: 8px; }
+
+/* ============================================================
+   Smilies/emoji de las subpáginas → gominolas (gomitas de color)
+   Sustituimos los emojis planos por dots de gelatina con brillo.
+   ============================================================ */
+/* Selector de dificultad: gomita verde / amarilla / naranja-roja */
+.theme-gummy .difficulty-btn .diff-emoji {
+  font-size: 0 !important; line-height: 0; display: block;
+  height: 30px; margin: 2px auto 8px; position: relative; width: 30px;
+}
+
+/* Temas de estadísticas: sin icono (apenas se reconocía); la barra ocupa todo el ancho */
+.theme-gummy .topic-emoji { display: none !important; }
+.theme-gummy .topic-row { gap: 0 !important; }
+
+/* Las gráficas de gominola inyectadas (JS) llenan su contenedor */
+.theme-gummy .tile-icon svg,
+.theme-gummy .topic-emoji svg,
+.theme-gummy .diff-emoji svg,
+.theme-gummy .ach-badge svg,
+.theme-gummy .hero-icon svg,
+.theme-gummy .metric-card > span svg { display: block; width: 100%; height: 100%; }
+
+/* Premios de Logros: gominola suelta, sin caja dorada */
+.theme-gummy .ach-badge { background: none !important; box-shadow: none !important; filter: drop-shadow(0 3px 4px rgba(120,40,90,0.32)); }
+.theme-gummy .achievement-card.locked { opacity: 0.78; }
+
+/* ---- Puntos de intentos (Grupos) como gomitas glossy ---- */
+.theme-gummy .mistake-dot {
+  background: radial-gradient(circle at 36% 30%, #ffc6d2, #ff6f8f 56%, #e23a64) !important;
+  box-shadow: inset 0 2px 3px rgba(255,255,255,0.9), inset 0 -2px 4px rgba(150,40,90,0.4), 0 2px 4px rgba(200,90,150,0.35);
+}
+.theme-gummy .mistake-dot.used { opacity: 0.22; }
+
+/* ---- Toggles bubbly: track de gominola + perilla glossy ---- */
+.theme-gummy .toggle {
+  background: rgba(255, 150, 190, 0.42);
+  box-shadow: inset 0 2px 5px rgba(200, 90, 150, 0.4), inset 0 -1px 0 rgba(255,255,255,0.5);
+}
+.theme-gummy .toggle.on {
+  background: linear-gradient(180deg, #9bf24f, #58cc02);
+  box-shadow: inset 0 2px 5px rgba(40,120,20,0.35), inset 0 -1px 0 rgba(255,255,255,0.5), 0 0 12px rgba(111,224,90,0.5);
+}
+.theme-gummy .toggle .knob {
+  background: radial-gradient(circle at 38% 30%, #ffffff 0%, #fff 45%, #ffe2f0 100%);
+  box-shadow: 0 3px 6px rgba(150,40,90,0.38), inset 0 2px 0 rgba(255,255,255,0.95), inset 0 -3px 5px rgba(200,120,160,0.4);
+}

@@ -10,6 +10,7 @@ import './styles/animations.css';
 import './styles/components.css';
 import './styles/glossy.css';
 import './styles/joya.css';
+import './styles/gummy.css';
 import { router } from './router';
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
 
@@ -41,6 +42,13 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
 declare global {
   interface Window {
     __APP_BOOTED__?: boolean;
+    GummyDecor?: {
+      init: (options?: {
+        scrollSelector?: string;
+        rootSelector?: string;
+        background?: boolean;
+      }) => unknown;
+    };
   }
 }
 window.__APP_BOOTED__ = true;
