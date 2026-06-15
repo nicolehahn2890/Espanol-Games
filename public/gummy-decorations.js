@@ -225,11 +225,24 @@
       ic.dataset.gum = '1';
       ic.innerHTML = MAKE[TILE[key][0]](C[TILE[key][1]]);
     });
-    qa('.difficulty-btn').forEach(function (btn, i) {
-      var em = btn.querySelector('.diff-emoji');
-      if (!em || em.dataset.gum) return;
+    // Selectores de dificultad reales (DifficultyPicker): verde/azul/rojo,
+    // indexados DENTRO de cada fila para no descuadrarse por otros botones.
+    qa('.difficulty-row').forEach(function (row) {
+      row.querySelectorAll('.difficulty-btn .diff-emoji').forEach(function (em, i) {
+        if (em.dataset.gum) return;
+        em.dataset.gum = '1';
+        em.innerHTML = ball(C[DIFF[i % 3]]);
+      });
+    });
+    // Resto de chips con .diff-emoji (p. ej. los TEMAS del Quiz): cada bola de
+    // un color distinto del arcoíris, para que no se repitan.
+    var TOPIC_COLORS = ['green', 'blue', 'red', 'purple', 'orange', 'yellow', 'pink'];
+    var ti = 0;
+    qa('.difficulty-btn .diff-emoji').forEach(function (em) {
+      if (em.dataset.gum) return;
       em.dataset.gum = '1';
-      em.innerHTML = ball(C[DIFF[i % 3]]);
+      em.innerHTML = ball(C[TOPIC_COLORS[ti % TOPIC_COLORS.length]]);
+      ti++;
     });
     qa('.metric-card').forEach(function (card, i) {
       var holder = card.firstElementChild;

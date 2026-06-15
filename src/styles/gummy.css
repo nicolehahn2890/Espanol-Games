@@ -123,6 +123,7 @@
 
 /* ---- Paneles SIN «balde blanco» ni borde: 100% transparentes, para que
        las gominolas del fondo no se vean «cortadas» por el rectángulo ---- */
+.theme-gummy .panel,
 .theme-gummy .es-panel,
 .theme-gummy .home-stats,
 .theme-gummy .challenge-card,
@@ -341,6 +342,15 @@
    Contenido por encima de la purpurina del fondo
    ============================================================ */
 .theme-gummy .screen { position: relative; z-index: 1; }
+
+/* El fondo de gominolas se ajusta a la altura real del contenido (en vez de
+   los 1700px fijos del script), para que la página termine donde acaba el
+   contenido y no quede una franja de scroll vacía por debajo. */
+.theme-gummy #gummyCandyLayer {
+  top: 0 !important;
+  bottom: 0 !important;
+  height: auto !important;
+}
 
 /* ---- Home: rejilla 2×2 de gominolas (deja ver el fondo) ---- */
 .theme-gummy .tile-grid {

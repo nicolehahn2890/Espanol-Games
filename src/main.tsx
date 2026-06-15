@@ -12,6 +12,11 @@ import './styles/glossy.css';
 import './styles/gummy.css';
 import { router } from './router';
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
+import { unlockAudio } from './fx/audio';
+
+// iOS exige un gesto del usuario para desbloquear el audio. Como ya no hay
+// pantalla de inicio que lo haga, lo enganchamos al primer toque/click.
+window.addEventListener('pointerdown', () => unlockAudio(), { once: true });
 
 // autoUpdate recarga solo cuando llega una versión nueva; además forzamos una
 // comprobación al volver a la app (importante en PWAs de iOS, que quedan
