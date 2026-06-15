@@ -80,14 +80,23 @@ flores, cerezas, bonbons, anillos, arcoíris) y un **fondo de gominolas animadas
 - **Activación**: la clase `theme-gummy` va en `<body>` (en `index.html`). El tema base claro
   (`tokens.css`) queda debajo; para desactivar Gummy basta con quitar esa clase y la importación
   de `gummy.css`.
-- **Gominolas (fondo + iconos)**: `public/gummy-decorations.js` (JS vanilla) pinta el fondo de
-  gominolas y reemplaza los iconos por SVG glossy. Se carga en `index.html` y se inicializa una
+- **Gominolas (fondo + iconos)**: `src/gummy-decorations.js` (JS vanilla) pinta el fondo de
+  gominolas y reemplaza los iconos por SVG glossy. Se **importa** desde `main.tsx` (no se sirve
+  como archivo estático) para que Vite lo empaquete con hash en el nombre y cada cambio invalide
+  la caché automáticamente; define `window.GummyDecor` como efecto secundario. Se inicializa una
   vez tras el primer render (`App.tsx`) con `GummyDecor.init({ scrollSelector: '.app-scroll' })`.
-  El contenedor de scroll real es `#fx-root`, al que se le añade la clase `app-scroll`; el logo
-  arcoíris (`public/logo-gummy-wordmark.png`) se muestra vía la clase `es-brand-text` en la marca.
+  El contenedor de scroll real es `#fx-root`, al que se le añade la clase `app-scroll`. La capa de
+  gominolas se ajusta a la altura del contenido (no deja franja de scroll vacía). El logo arcoíris
+  (`public/logo-gummy-wordmark.png`) se muestra vía la clase `es-brand-text` en la marca.
+- **Sin pantalla de inicio**: la app abre directa en Inicio (no hay «Toca para jugar»). El
+  desbloqueo de audio de iOS se engancha al primer `pointerdown` en `main.tsx`.
+- **Paneles**: las cajas blancas (`.panel`) son transparentes para que se vean las gominolas; su
+  texto (títulos, explicaciones, métricas, logros, ajustes) lleva un halo blanco para ser legible.
 - **Por pantalla**: Inicio y juegos llevan el fondo lleno de gominolas; Logros/Estadísticas/Ajustes
   sólo un marco en los bordes (centro legible). Lo detecta el JS por `.achievement-grid` /
   `.metric-row` / `.setting-row` / `.topic-row`.
+- **Icono de la app**: `public/icons/icon.svg` es una gominola (oso/estrella/corazón/flor sobre
+  rosa); `npm run generate-icons` rasteriza los PNG de la PWA. Color de tema/PWA: rosa `#ffd9e8`.
 - **Responsive**: verificado sin solapamientos a 360 y 390 px en los cuatro juegos.
 - Todo respeta la opción «reducir animaciones» (`prefers-reduced-motion`).
 
