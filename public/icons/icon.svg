@@ -1,20 +1,72 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fffdf7"/>
-      <stop offset="100%" stop-color="#f4f1ff"/>
-    </linearGradient>
+    <!-- fondo rosa gominola -->
+    <radialGradient id="bg" cx="50%" cy="36%" r="78%">
+      <stop offset="0%" stop-color="#ffe9f5"/>
+      <stop offset="100%" stop-color="#ffc6e2"/>
+    </radialGradient>
+    <!-- rellenos de gelatina (claro → medio → oscuro) -->
+    <radialGradient id="green" cx="36%" cy="28%" r="78%">
+      <stop offset="0%" stop-color="#d6ffbe"/><stop offset="52%" stop-color="#6fe05a"/><stop offset="100%" stop-color="#3fb02f"/>
+    </radialGradient>
+    <radialGradient id="blue" cx="36%" cy="28%" r="78%">
+      <stop offset="0%" stop-color="#c8efff"/><stop offset="52%" stop-color="#5ec8ff"/><stop offset="100%" stop-color="#2aa6ef"/>
+    </radialGradient>
+    <radialGradient id="orange" cx="36%" cy="28%" r="78%">
+      <stop offset="0%" stop-color="#ffe0b0"/><stop offset="52%" stop-color="#ff9a3d"/><stop offset="100%" stop-color="#ef6f12"/>
+    </radialGradient>
+    <radialGradient id="purple" cx="36%" cy="28%" r="78%">
+      <stop offset="0%" stop-color="#e6ccff"/><stop offset="52%" stop-color="#b07bff"/><stop offset="100%" stop-color="#8a4ff0"/>
+    </radialGradient>
+    <radialGradient id="yellow" cx="36%" cy="28%" r="78%">
+      <stop offset="0%" stop-color="#fff3bc"/><stop offset="52%" stop-color="#ffd84d"/><stop offset="100%" stop-color="#f2bd16"/>
+    </radialGradient>
+    <!-- brillo blando para el reflejo de la gominola -->
+    <radialGradient id="gh" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.95)"/><stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </radialGradient>
   </defs>
+
   <rect width="512" height="512" rx="110" fill="url(#bg)"/>
-  <!-- cuatro fichas con los colores de los juegos -->
-  <g font-family="Arial, Helvetica, sans-serif" font-size="118" font-weight="900" text-anchor="middle" fill="#ffffff">
-    <rect x="74" y="74" width="170" height="170" rx="38" fill="#58cc02"/>
-    <rect x="268" y="74" width="170" height="170" rx="38" fill="#1cb0f6"/>
-    <rect x="74" y="268" width="170" height="170" rx="38" fill="#ff9600"/>
-    <rect x="268" y="268" width="170" height="170" rx="38" fill="#a560f8"/>
-    <text x="159" y="201">E</text>
-    <text x="353" y="201">S</text>
-    <text x="159" y="395">P</text>
-    <text x="353" y="395">A</text>
+
+  <!-- Oso (verde) -->
+  <g transform="translate(46,52) scale(2)">
+    <g fill="url(#green)" stroke="rgba(255,255,255,0.85)" stroke-width="2.5">
+      <circle cx="30" cy="22" r="11"/><circle cx="70" cy="22" r="11"/>
+      <ellipse cx="50" cy="33" rx="23" ry="19"/>
+      <rect x="26" y="46" width="48" height="42" rx="20"/>
+      <circle cx="22" cy="58" r="10"/><circle cx="78" cy="58" r="10"/>
+      <circle cx="36" cy="86" r="11"/><circle cx="64" cy="86" r="11"/>
+    </g>
+    <circle cx="42" cy="31" r="3.2" fill="rgba(90,20,60,0.55)"/>
+    <circle cx="58" cy="31" r="3.2" fill="rgba(90,20,60,0.55)"/>
+    <ellipse cx="50" cy="40" rx="6" ry="4.5" fill="rgba(255,255,255,0.45)"/>
+    <ellipse cx="34" cy="30" rx="7" ry="5" fill="url(#gh)"/>
+  </g>
+
+  <!-- Estrella (azul) -->
+  <g transform="translate(266,52) scale(2)">
+    <path d="M50 8 L61 37 Q63 41 67 41 L94 42 Q98 42 95 46 L73 63 Q70 66 71 70 L79 95 Q80 99 76 96 L52 80 Q50 78 48 80 L24 96 Q20 99 21 95 L29 70 Q30 66 27 63 L5 46 Q2 42 6 42 L33 41 Q37 41 39 37 Z" fill="url(#blue)" stroke="rgba(255,255,255,0.85)" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="40" cy="36" rx="11" ry="8" fill="url(#gh)"/>
+  </g>
+
+  <!-- Corazón (naranja) -->
+  <g transform="translate(46,266) scale(2)">
+    <path d="M50 86 C 20 64 12 40 27 28 C 39 18 50 28 50 36 C 50 28 61 18 73 28 C 88 40 80 64 50 86 Z" fill="url(#orange)" stroke="rgba(255,255,255,0.85)" stroke-width="3"/>
+    <ellipse cx="36" cy="36" rx="13" ry="9" fill="url(#gh)"/>
+  </g>
+
+  <!-- Flor (morada) -->
+  <g transform="translate(266,266) scale(2)">
+    <g fill="url(#purple)" stroke="rgba(255,255,255,0.8)" stroke-width="2.5">
+      <ellipse cx="77.0" cy="50.0" rx="17" ry="13" transform="rotate(0 77.0 50.0)"/>
+      <ellipse cx="63.5" cy="73.4" rx="17" ry="13" transform="rotate(60 63.5 73.4)"/>
+      <ellipse cx="36.5" cy="73.4" rx="17" ry="13" transform="rotate(120 36.5 73.4)"/>
+      <ellipse cx="23.0" cy="50.0" rx="17" ry="13" transform="rotate(180 23.0 50.0)"/>
+      <ellipse cx="36.5" cy="26.6" rx="17" ry="13" transform="rotate(240 36.5 26.6)"/>
+      <ellipse cx="63.5" cy="26.6" rx="17" ry="13" transform="rotate(300 63.5 26.6)"/>
+    </g>
+    <circle cx="50" cy="50" r="16" fill="url(#yellow)" stroke="rgba(255,255,255,0.85)" stroke-width="2.5"/>
+    <ellipse cx="46" cy="46" rx="7" ry="5" fill="url(#gh)"/>
   </g>
 </svg>
