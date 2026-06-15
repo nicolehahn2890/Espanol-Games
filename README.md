@@ -113,6 +113,13 @@ WebAudio sintetizado y Web Animations API.
 Cada push a `main` ejecuta lint + tests + validación + build y despliega a GitHub Pages
 (`.github/workflows/deploy.yml`). Pages está configurado con _Source: GitHub Actions_.
 
+> ⚠️ **Importante (no cambiar):** en _Settings → Pages → Build and deployment_, la fuente
+> **debe** ser **GitHub Actions**. Si se pone en _Deploy from a branch_, GitHub publica los
+> archivos **en crudo** del repositorio: entonces se sirve el `index.html` de desarrollo, que
+> apunta a `/src/main.tsx` (TypeScript sin compilar que el navegador no puede ejecutar) y la app
+> se queda en **pantalla en blanco**. Solo el `index.html` ya **construido** (en `dist/`, que
+> apunta a `/Espanol-Games/assets/*.js`) funciona en producción.
+
 App: `https://nicolehahn2890.github.io/Espanol-Games/` — en el iPhone: Safari → Compartir →
 **Añadir a pantalla de inicio**.
 
@@ -124,6 +131,13 @@ todas las cachés, se da de baja y la app pasa a cargarse como una web normal, s
 última versión publicada. Sigue habiendo un botón «Actualizar la app» en **Ajustes** que limpia
 cachés y recarga. Contrapartida: sin service worker activo no hay modo offline; cuando el
 despliegue esté estable se puede reactivar el precaché quitando `selfDestroying`.
+
+**Diagnóstico de arranque**: en el móvil no hay consola, así que `index.html` lleva un guion
+inline que, si la app no llega a pintar nada, muestra en pantalla **qué** falló (un error de
+código, una promesa rechazada, un recurso que no cargó o que el bundle no se ejecutó —con el
+`user agent`), en vez de quedarse en blanco. `main.tsx` marca `window.__APP_BOOTED__` tras montar
+React para que ese vigía no salte en un arranque sano. Junto al `ErrorBoundary` de React (que
+atrapa fallos al renderizar una pantalla), cualquier futura «pantalla en blanco» queda explicada.
 
 ## Copias de seguridad
 
