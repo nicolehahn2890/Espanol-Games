@@ -17,6 +17,61 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // Red de seguridad anti-pantalla-blanca. Si pasados unos segundos la app
+      // no ha pintado nada (caso típico en iOS: un service worker viejo sirve un
+      // HTML en caché que apunta a un JS ya inexistente), borramos todas las
+      // cachés + service workers y recargamos UNA sola vez por sesión. Vive en
+      // el HTML, así que funciona aunque el bundle de la app ni siquiera arranque.
+      (function () {
+        var KEY = 'sw-selfheal';
+        window.addEventListener('load', function () {
+          setTimeout(function () {
+            var root = document.getElementById('root');
+            if (root && root.childElementCount > 0) {
+              // La app arrancó: limpiamos la marca para permitir un futuro rescate.
+              try {
+                sessionStorage.removeItem(KEY);
+              } catch (e) {}
+              return;
+            }
+            // Sigue en blanco. Auto-rescate solo una vez por sesión (sin bucles).
+            try {
+              if (sessionStorage.getItem(KEY) === '1') return;
+              sessionStorage.setItem(KEY, '1');
+            } catch (e) {}
+            var jobs = [];
+            if (window.caches) {
+              jobs.push(
+                caches.keys().then(function (ks) {
+                  return Promise.all(
+                    ks.map(function (k) {
+                      return caches.delete(k);
+                    }),
+                  );
+                }),
+              );
+            }
+            if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+              jobs.push(
+                navigator.serviceWorker.getRegistrations().then(function (rs) {
+                  return Promise.all(
+                    rs.map(function (r) {
+                      return r.unregister();
+                    }),
+                  );
+                }),
+              );
+            }
+            Promise.all(jobs)
+              .catch(function () {})
+              .then(function () {
+                location.reload();
+              });
+          }, 8000);
+        });
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
