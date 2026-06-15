@@ -10,6 +10,11 @@ import './styles/animations.css';
 import './styles/components.css';
 import './styles/glossy.css';
 import './styles/gummy.css';
+// El script de gominolas se importa (en vez de cargarse como archivo estático
+// en index.html) para que Vite lo empaquete con un hash en el nombre: así cada
+// cambio invalida la caché del navegador/PWA automáticamente. Define
+// window.GummyDecor como efecto secundario.
+import './gummy-decorations.js';
 import { router } from './router';
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
 import { unlockAudio } from './fx/audio';

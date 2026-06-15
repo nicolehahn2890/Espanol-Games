@@ -3,5 +3,5 @@ dev-dist
 node_modules
 package-lock.json
 public/content
-public/gummy-decorations.js
+src/gummy-decorations.js
 src/styles/gummy.css

@@ -46,12 +46,12 @@ export function SettingsScreen() {
         <Link className="back-btn" to="/">
           ‹
         </Link>
-        <h2>⚙️ Ajustes</h2>
+        <h2>Ajustes</h2>
       </div>
 
-      <h3 className="section-title">🎚️ Preferencias</h3>
+      <h3 className="section-title">Preferencias</h3>
       <div className="panel setting-row">
-        <span className="setting-label">🔊 Sonido</span>
+        <span className="setting-label">Sonido</span>
         <button
           className={`toggle ${settings.sound ? 'on' : ''}`}
           aria-label="Sonido"
@@ -62,7 +62,7 @@ export function SettingsScreen() {
       </div>
       <div className="panel setting-row">
         <span className="setting-label">
-          ✨ Reducir animaciones
+          Reducir animaciones
           <br />
           <span className="text-dim" style={{ fontSize: 12, fontWeight: 600 }}>
             Menos destellos y partículas
@@ -77,7 +77,7 @@ export function SettingsScreen() {
         </button>
       </div>
 
-      <h3 className="section-title">💾 Copia de seguridad</h3>
+      <h3 className="section-title">Copia de seguridad</h3>
       <p className="text-dim" style={{ fontSize: 13.5, marginTop: 0 }}>
         Tu progreso vive solo en este dispositivo. Exporta una copia de vez en cuando: iOS puede
         borrar los datos de webs que no visitas durante semanas.
@@ -86,11 +86,11 @@ export function SettingsScreen() {
         )}
       </p>
       <button className="btn btn-green btn-block" onClick={() => void handleExport()}>
-        ⬇️ Exportar copia
+        Exportar copia
       </button>
       <div style={{ height: 10 }} />
       <button className="btn btn-blue btn-block" onClick={() => fileRef.current?.click()}>
-        ⬆️ Importar copia
+        Importar copia
       </button>
       <input
         ref={fileRef}
@@ -109,7 +109,7 @@ export function SettingsScreen() {
         </p>
       )}
 
-      <h3 className="section-title">🔄 Actualización</h3>
+      <h3 className="section-title">Actualización</h3>
       <p className="text-dim" style={{ fontSize: 13.5, marginTop: 0 }}>
         Si la app se queda con un diseño antiguo, este botón descarga la última versión. Tu progreso
         no se toca.
