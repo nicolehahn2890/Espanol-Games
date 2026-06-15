@@ -67,24 +67,31 @@ tests/                 vitest (lógica de juego)
 
 ## Diseño
 
-Tema **«Joya»**: Candy Crush en modo oscuro. Tablero de lila profundo con focos de luz,
-paneles de vidrio esmerilado (frosted glass), fichas y botones tipo gema con halo, y logotipo
-de marca dorado→rosa con resplandor.
+Tema activo **«Gummy»** (#GimmeGummy): re-skin ASMR / gominola. Gelatina translúcida con
+purpurina, paleta arcoíris sobre rosa, tipografía redonda **Baloo 2**, botones/fichas «jelly»
+que se hunden, iconos planos sustituidos por **gominolas SVG** (osos, corazones, estrellas,
+flores, cerezas, bonbons, anillos, arcoíris) y un **fondo de gominolas animadas**.
 
-- **Tipografía**: Fredoka (titulares, redondeada y pop) + Plus Jakarta Sans (texto), en claro
-  sobre el fondo oscuro.
-- **Color**: superficies lila oscuro + texto claro; se conserva la paleta de caramelo
-  (verde/azul/morado/naranja/amarillo/rojo) para fichas, botones y estados.
-- **Logo**: burbuja de diálogo con la Ñ (`LogoBubble` en `components/ui/Icon.tsx`); todos los
-  iconos son SVG propios, no emojis.
 - **Capas de estilo**: `tokens.css` (variables) → `base.css` → `components.css` → `glossy.css`
-  (brillo 3D) → **`joya.css`** (re-skin oscuro, importado el último en `main.tsx`). Para volver
-  al tema claro basta con quitar esa última importación.
-- **Brillo**: sobre el vidrio oscuro, `joya.css` cambia el reflejo recto de las fichas
-  (`.pair-card`, `.group-word`, `.option-btn`, …) por un brillo ovalado que se difumina, para que
-  no aparezca una raya a media altura. Las tarjetas de Logros usan el mismo vidrio que Estadísticas.
+  (brillo 3D) → `joya.css` → **`gummy.css`** (importado el último en `main.tsx`). Es un re-skin
+  _scoped_ a `.theme-gummy`; no toca la lógica ni el HTML estructural, reutiliza las clases reales.
+- **Activación**: la clase `theme-gummy` va en la raíz de la app (`#root`, en `index.html`).
+  Para volver al tema «Joya» basta con quitar esa clase y la última importación de `gummy.css`.
+- **Gominolas (fondo + iconos)**: `public/gummy-decorations.js` (JS vanilla) pinta el fondo de
+  gominolas y reemplaza los iconos por SVG glossy. Se carga en `index.html` y se inicializa una
+  vez tras el primer render (`App.tsx`) con `GummyDecor.init({ scrollSelector: '.app-scroll' })`.
+  El contenedor de scroll real es `#fx-root`, al que se le añade la clase `app-scroll`; el logo
+  arcoíris (`public/logo-gummy-wordmark.png`) se muestra vía la clase `es-brand-text` en la marca.
+- **Por pantalla**: Inicio y juegos llevan el fondo lleno de gominolas; Logros/Estadísticas/Ajustes
+  sólo un marco en los bordes (centro legible). Lo detecta el JS por `.achievement-grid` /
+  `.metric-row` / `.setting-row` / `.topic-row`.
 - **Responsive**: verificado sin solapamientos a 360 y 390 px en los cuatro juegos.
-- Todo respeta la opción «reducir animaciones».
+- Todo respeta la opción «reducir animaciones» (`prefers-reduced-motion`).
+
+Debajo de Gummy sigue el tema **«Joya»** (Candy Crush en modo oscuro): tablero de lila profundo,
+paneles de vidrio esmerilado, fichas tipo gema con halo. Tipografía base Fredoka + Plus Jakarta
+Sans, paleta de caramelo (verde/azul/morado/naranja/amarillo/rojo) y logotipo `LogoBubble`
+(`components/ui/Icon.tsx`); iconos SVG propios, no emojis.
 
 La barra de estado de iOS y el color de arranque de la PWA (`index.html`, manifest en
 `vite.config.ts`) usan el lila oscuro `#1d0a3e` para que el tema sea coherente desde el inicio.
