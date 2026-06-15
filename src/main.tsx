@@ -35,3 +35,12 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     </ErrorBoundary>
   </React.StrictMode>,
 );
+
+// Señal para el vigía de arranque de index.html: si esto se ejecuta, el bundle
+// cargó y React montó; así el diagnóstico no salta en un arranque sano.
+declare global {
+  interface Window {
+    __APP_BOOTED__?: boolean;
+  }
+}
+window.__APP_BOOTED__ = true;
