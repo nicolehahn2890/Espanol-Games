@@ -9,7 +9,6 @@ import './styles/base.css';
 import './styles/animations.css';
 import './styles/components.css';
 import './styles/glossy.css';
-import './styles/joya.css';
 import './styles/gummy.css';
 import { router } from './router';
 import { ErrorBoundary } from './components/ui/ErrorBoundary';

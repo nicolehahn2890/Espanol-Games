@@ -73,10 +73,13 @@ que se hunden, iconos planos sustituidos por **gominolas SVG** (osos, corazones,
 flores, cerezas, bonbons, anillos, arcoíris) y un **fondo de gominolas animadas**.
 
 - **Capas de estilo**: `tokens.css` (variables) → `base.css` → `components.css` → `glossy.css`
-  (brillo 3D) → `joya.css` → **`gummy.css`** (importado el último en `main.tsx`). Es un re-skin
-  _scoped_ a `.theme-gummy`; no toca la lógica ni el HTML estructural, reutiliza las clases reales.
-- **Activación**: la clase `theme-gummy` va en la raíz de la app (`#root`, en `index.html`).
-  Para volver al tema «Joya» basta con quitar esa clase y la última importación de `gummy.css`.
+  (brillo 3D) → **`gummy.css`** (importado el último en `main.tsx`). Es un re-skin _scoped_ a
+  `.theme-gummy`; no toca la lógica ni el HTML estructural, reutiliza las clases reales. El tema
+  fija su propio `color` y `background` en la raíz para que el texto sea legible y no asome una
+  franja del tema base por debajo del contenido.
+- **Activación**: la clase `theme-gummy` va en `<body>` (en `index.html`). El tema base claro
+  (`tokens.css`) queda debajo; para desactivar Gummy basta con quitar esa clase y la importación
+  de `gummy.css`.
 - **Gominolas (fondo + iconos)**: `public/gummy-decorations.js` (JS vanilla) pinta el fondo de
   gominolas y reemplaza los iconos por SVG glossy. Se carga en `index.html` y se inicializa una
   vez tras el primer render (`App.tsx`) con `GummyDecor.init({ scrollSelector: '.app-scroll' })`.
@@ -88,13 +91,9 @@ flores, cerezas, bonbons, anillos, arcoíris) y un **fondo de gominolas animadas
 - **Responsive**: verificado sin solapamientos a 360 y 390 px en los cuatro juegos.
 - Todo respeta la opción «reducir animaciones» (`prefers-reduced-motion`).
 
-Debajo de Gummy sigue el tema **«Joya»** (Candy Crush en modo oscuro): tablero de lila profundo,
-paneles de vidrio esmerilado, fichas tipo gema con halo. Tipografía base Fredoka + Plus Jakarta
-Sans, paleta de caramelo (verde/azul/morado/naranja/amarillo/rojo) y logotipo `LogoBubble`
-(`components/ui/Icon.tsx`); iconos SVG propios, no emojis.
-
-La barra de estado de iOS y el color de arranque de la PWA (`index.html`, manifest en
-`vite.config.ts`) usan el lila oscuro `#1d0a3e` para que el tema sea coherente desde el inicio.
+El tema base (debajo de Gummy) es el claro de `tokens.css`: superficies claras, texto ciruela y
+paleta de caramelo (verde/azul/morado/naranja/amarillo/rojo); logotipo `LogoBubble`
+(`components/ui/Icon.tsx`) e iconos SVG propios, no emojis.
 
 Nota de compatibilidad: la base de datos IndexedDB conserva el nombre interno `la-forja`
 (de la primera versión de la app) para no perder el progreso guardado.
