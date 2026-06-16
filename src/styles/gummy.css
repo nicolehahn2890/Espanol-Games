@@ -290,6 +290,9 @@
 .theme-gummy .wordle-cell.exact { background: linear-gradient(160deg, rgba(180,255,150,0.95), rgba(70,184,50,0.9)); border-color: rgba(255,255,255,0.8); color:#fff; text-shadow:0 1px 2px rgba(40,120,20,.5); }
 .theme-gummy .wordle-cell.present { background: linear-gradient(160deg, rgba(255,244,180,0.95), rgba(242,189,22,0.9)); border-color: rgba(255,255,255,0.8); color:#7a5500; }
 .theme-gummy .wordle-cell.absent { background: rgba(200,150,180,0.4); border-color: rgba(255,255,255,0.5); color:#a96f92; box-shadow:none; }
+.theme-gummy .kb-key.exact { background: linear-gradient(160deg, rgba(180,255,150,0.95), rgba(70,184,50,0.9)); border-color: rgba(255,255,255,0.8); color:#fff; text-shadow:0 1px 2px rgba(40,120,20,.5); }
+.theme-gummy .kb-key.present { background: linear-gradient(160deg, rgba(255,244,180,0.95), rgba(242,189,22,0.9)); border-color: rgba(255,255,255,0.8); color:#7a5500; }
+.theme-gummy .kb-key.absent { background: rgba(160,120,150,0.35); border-color: rgba(255,255,255,0.4); color:#9a6d8a; box-shadow:none; opacity:0.6; }
 .theme-gummy .option-btn.correct { background: linear-gradient(160deg, rgba(180,255,150,0.9), rgba(70,184,50,0.82)) !important; border-color: rgba(255,255,255,0.85) !important; color:#fff !important; }
 .theme-gummy .option-btn.wrong { background: linear-gradient(160deg, rgba(255,190,205,0.9), rgba(236,63,108,0.82)) !important; border-color: rgba(255,255,255,0.85) !important; color:#fff !important; }
 .theme-gummy .pair-card.matched { background: linear-gradient(160deg, rgba(180,255,150,0.85), rgba(70,184,50,0.75)); color:#fff; }
